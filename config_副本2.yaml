@@ -1,0 +1,11 @@
+skill_dir: ./skills
+memory_dir: ./memory
+sys_prompt: ./AGENT_PROMPT.txt
+llm_provider: openai
+llm_config:
+  api_key: sk-cp-qW54TfAPKDac_UFQAooF5jh0ABpdOsAL6GyaKeHOXJ8cmDlURVAoVDgYpVuh2htAG1wIB2OmIu8i5otwlf4p716wBhNmq0uk1XQbby6XFsN3WfIy1pxNu8o
+  base_url: https://api.minimax.cn/v1
+  chat_model: MiniMax-M3.1-Flash
+  extra_params:
+#    enable_thinking: false
+    reasoning_effort: low

@@ -27,17 +27,13 @@
 | 🧰 **可插拔工具系统** | 基于 `rig::tool::Tool` + `ToolServer`，文件 / 命令 / 记忆 / 技能四件套 |
 | 📚 **文件系统 Skill** | `skills/<name>/SKILL.md` + Frontmatter 自动扫描，按需拼入系统提示词 |
 | 🧠 **会话级记忆** | 复用 Rig `InMemoryConversationMemory`，按 `conversation_id` 隔离上下文 |
-| 🖥️ **多卡片 TUI** | 基于 `ratatui` 的卡片式会话：对话 / 思考 / 工具调用 / 工具结果独立呈现 |
+| 🖥️ **多卡片 TUI** | 基于 `ratatui` 的卡片式会话：对话 / 工具调用 / 工具结果独立呈现 |
 
 ## 🖼️ TUI 预览
 
 ```
 ┌─ session ─────────────────────────────────────────────────────────────┐
 │ 👤 帮我把 src/agent/builder.rs 的 Anthropic 分支也支持 extra_params    │
-│                                                                    │
-│ 💭 thinking ────────────────────────────────────────────────────────┐│
-│ │ 用户希望 Anthropic 路径与 OpenAI 路径具备同等能力                ││
-│ └──────────────────────────────────────────────────────────────────┘│
 │                                                                    │
 │ 🛠 tool_call: read_file                                            │
 │    path = src/agent/builder.rs                                      │

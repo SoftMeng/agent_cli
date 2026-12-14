@@ -14,7 +14,6 @@ const STREAM_TAIL_LINES: usize = 4;
 
 struct StreamAccum {
     assistant: String,
-    thinking: String,
     pending_tools: HashMap<String, String>,
 }
 
@@ -22,12 +21,11 @@ impl StreamAccum {
     fn new() -> Self {
         Self {
             assistant: String::new(),
-            thinking: String::new(),
             pending_tools: HashMap::new(),
         }
     }
 
-    // Flush accumulated assistant/thinking text into scrollback as cards.
+    // Flush accumulated assistant text into scrollback as a card.
     fn flush(&mut self, guard: &mut TerminalGuard) -> std::io::Result<()> {
         if !self.assistant.trim().is_empty() {
             let card = ChatCard::new(
@@ -38,17 +36,6 @@ impl StreamAccum {
             commit_card(&mut guard.terminal, &card)?;
         } else {
             self.assistant.clear();
-        }
-        if !self.thinking.trim().is_empty() {
-            let mut card = ChatCard::new(
-                CardType::Thinking,
-                "Thinking",
-                std::mem::take(&mut self.thinking),
-            );
-            card.expanded = false;
-            commit_card(&mut guard.terminal, &card)?;
-        } else {
-            self.thinking.clear();
         }
         Ok(())
     }
@@ -71,14 +58,6 @@ pub async fn consume_stream<R>(
                 accum.assistant.push_str(&text.text);
                 let tail = tail_lines(&accum.assistant, STREAM_TAIL_LINES);
                 draw_viewport(&mut guard.terminal, &tail, "", 0, true)?;
-            }
-            Ok(MultiTurnStreamItem::StreamAssistantItem(StreamedAssistantContent::Reasoning(
-                _,
-            ))) => {}
-            Ok(MultiTurnStreamItem::StreamAssistantItem(
-                StreamedAssistantContent::ReasoningDelta { reasoning, .. },
-            )) => {
-                accum.thinking.push_str(&reasoning);
             }
             Ok(MultiTurnStreamItem::StreamAssistantItem(StreamedAssistantContent::ToolCall {
                 tool_call,
@@ -105,7 +84,6 @@ pub async fn consume_stream<R>(
                     .unwrap_or_else(|| "(orphan tool)".to_string());
                 let mut card = ChatCard::new(CardType::Tool, title, String::new());
                 card.tool_response = Some(rendered);
-                card.expanded = true;
                 commit_card(&mut guard.terminal, &card)?;
             }
             Ok(MultiTurnStreamItem::FinalResponse(_)) => {

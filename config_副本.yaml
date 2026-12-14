@@ -1,0 +1,12 @@
+skill_dir: ./skills
+memory_dir: ./memory
+sys_prompt: ./AGENT_PROMPT.txt
+llm_provider: openai
+llm_config:
+  api_key: sk-ws-H.EYPXMRI.o5uK.MEYCIQCHYsHOiACEV1eTTycVVuC1uYswflkKhx5WCXC65wle6gIhANhTL7czyM6_b6ATYNLXFfXgD__Yq3G3s62iJzKI_p2v
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  chat_model: qwen3.7-flash
+  # Optional provider-specific params merged into the request body.
+  # Example: disable Qwen3.5 thinking.
+  extra_params:
+    enable_thinking: false

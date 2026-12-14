@@ -18,7 +18,6 @@ fn card_style(t: &CardType) -> (&'static str, Color) {
         CardType::System => ("⚙ ", Color::DarkGray),
         CardType::User => ("▶ ", Color::Green),
         CardType::Assistant => ("✓ ", Color::Cyan),
-        CardType::Thinking => ("💭 ", Color::Yellow),
         CardType::Tool => ("🔧 ", Color::Magenta),
         CardType::Error => ("✗ ", Color::Red),
     }
@@ -35,19 +34,13 @@ pub fn render_card_lines(card: &ChatCard, width: usize) -> Vec<Line<'static>> {
         Span::styled(card.title.clone(), header),
     ])];
 
-    let body = if card.card_type == CardType::Thinking && !card.expanded {
-        String::from("💭 thinking collapsed")
-    } else {
-        sanitize_for_tui(&card.content)
-    };
+    let body = sanitize_for_tui(&card.content);
     for ln in body.lines() {
         for chunk in wrap_line(ln, usable) {
             out.push(Line::from(Span::styled(format!("{prefix}{chunk}"), style)));
         }
     }
-    if card.expanded
-        && let Some(resp) = &card.tool_response
-    {
+    if let Some(resp) = &card.tool_response {
         for chunk in wrap_line("── result ──", usable) {
             out.push(Line::from(Span::styled(
                 format!("{prefix}{chunk}"),

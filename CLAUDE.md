@@ -12,7 +12,7 @@ This file provides guidance to Claude Code when working with the `agent_cli` pro
 - **技能系统**：文件系统 Skill（`skills/<name>/SKILL.md` + Frontmatter）
 - **记忆系统**：Rig 内置 `InMemoryConversationMemory`（按 `conversation_id` 隔离会话上下文）
 
-运行形态为基于 `ratatui` 的多卡片 TUI：会话卡片、思考片段、工具调用与工具结果均以独立卡片呈现。
+运行形态为基于 `ratatui` 的多卡片 TUI：会话卡片、工具调用与工具结果均以独立卡片呈现。
 
 ## 约束层级
 
